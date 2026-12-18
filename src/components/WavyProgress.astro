@@ -1,0 +1,38 @@
+<div class="wavy" aria-hidden="true">
+  <div class="wavy-active">
+    <svg class="wavy-wave">
+      <defs>
+        <pattern id="wavy-pattern" width="24" height="12" patternUnits="userSpaceOnUse">
+          <path d="M0 6Q6 0 12 6T24 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="12" fill="url(#wavy-pattern)" />
+    </svg>
+  </div>
+  <div class="wavy-track"></div>
+  <div class="wavy-stop"></div>
+</div>
+
+<style>
+  .wavy {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    height: 12px;
+    color: var(--md-primary);
+  }
+  .wavy-active { width: 62%; height: 12px; overflow: hidden; }
+  .wavy-wave {
+    display: block;
+    width: calc(100% + 24px);
+    height: 12px;
+    animation: wavy-shift 1.2s linear infinite;
+  }
+  .wavy-track { flex: 1; height: 4px; border-radius: 2px; background: currentColor; opacity: 0.4; }
+  .wavy-stop { width: 4px; height: 4px; border-radius: 2px; background: currentColor; }
+
+  @keyframes wavy-shift {
+    to { transform: translateX(-24px); }
+  }
+</style>
