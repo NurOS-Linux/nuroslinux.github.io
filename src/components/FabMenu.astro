@@ -1,0 +1,98 @@
+---
+import { useTranslations, getLangFromUrl, type Lang } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+const releasesHref = lang === 'en' ? '/releases' : `/${lang}/releases`;
+---
+
+<div class="fab-menu">
+  <div class="fab-actions" id="fab-actions" hidden>
+    <a href={releasesHref} class="fab-action label-large">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+      {t('hero.cta')}
+    </a>
+    <a href="https://git.nuros.org" class="fab-action label-large" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      git.nuros.org
+    </a>
+    <a href="https://t.me/nuros_tg" class="fab-action label-large" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+      Telegram
+    </a>
+  </div>
+  <button type="button" class="fab-toggle" id="fab-toggle" aria-expanded="false" aria-controls="fab-actions" aria-label={t('fab.label')}>
+    <svg class="icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>
+
+<script>
+  const toggle = document.getElementById('fab-toggle');
+  const actions = document.getElementById('fab-actions');
+
+  toggle?.addEventListener('click', () => {
+    if (!actions) return;
+    actions.hidden = !actions.hidden;
+    toggle.setAttribute('aria-expanded', String(!actions.hidden));
+  });
+</script>
+
+<style>
+  .fab-menu {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .fab-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+  .fab-actions[hidden] { display: none; }
+
+  .fab-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding: 0 1.25rem 0 1rem;
+    border-radius: 1.5rem;
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    box-shadow: var(--elevation-2);
+    animation: fab-pop var(--motion-medium-2) var(--easing-spring) both;
+    transition: border-radius var(--motion-medium-2) var(--easing-spring);
+  }
+  .fab-action:nth-child(2) { animation-delay: 40ms; }
+  .fab-action:nth-child(1) { animation-delay: 80ms; }
+  .fab-action:hover { opacity: 1; border-radius: var(--shape-lg); }
+
+  .fab-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: none;
+    border-radius: 1.75rem;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    box-shadow: var(--elevation-3);
+    cursor: pointer;
+    transition: border-radius var(--motion-medium-2) var(--easing-spring), transform var(--motion-medium-2) var(--easing-spring);
+  }
+  .fab-toggle:hover { border-radius: var(--shape-lg-increased); }
+  .fab-toggle:active { border-radius: var(--shape-md); transform: scale(0.96); }
+  .fab-toggle[aria-expanded='true'] .icon-open,
+  .fab-toggle[aria-expanded='false'] .icon-close { display: none; }
+
+  @keyframes fab-pop {
+    from { opacity: 0; transform: translateY(0.5rem) scale(0.9); }
+  }
+
+  @media (max-width: 768px) {
+    .fab-menu { right: 1rem; bottom: 6rem; }
+  }
+</style>
