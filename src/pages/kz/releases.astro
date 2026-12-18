@@ -2,13 +2,14 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import WavyProgress from '../../components/WavyProgress.astro';
 import { useTranslations, getLangFromUrl, downloadEditions, type Lang } from '../../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
 ---
 
-<MainLayout title={`${t('download.title')} — NurOS`} description={t('download.subtitle')}>
+<MainLayout title={`${t('download.title')} - NurOS`} description={t('download.subtitle')}>
   <div class="nuros-app">
     <Header />
     <main id="main-content" class="dl-page">
@@ -16,44 +17,50 @@ const t = useTranslations(lang);
 
         <div class="dl-header">
           <span class="rolling-badge label-medium">{t('download.rolling')}</span>
-          <h1 class="dl-title display-small">{t('download.title')}</h1>
+          <h1 class="dl-title headline-large">{t('download.title')}</h1>
           <p class="dl-sub body-large">{t('download.subtitle')}</p>
+          <div class="dl-wavy"><WavyProgress /></div>
         </div>
 
-        {downloadEditions.map((edition) => (
-          <section class="edition">
-            <div class="edition-head">
-              <div class="edition-name-row">
-                <h2 class="edition-name headline-small">{edition.id === 'juldyz' ? 'Juldyz' : 'Josh'}</h2>
-                <span class={`edition-badge label-small ${edition.id}`}>
-                  {t(edition.id === 'juldyz' ? 'download.juldyz.label' : 'download.josh.label')}
-                </span>
-              </div>
-              <p class="edition-desc body-medium">
-                {t(edition.id === 'juldyz' ? 'download.juldyz.desc' : 'download.josh.desc')}
-              </p>
-            </div>
-
-            <div class="arch-grid">
-              {edition.arches.map((arch) => (
-                <div class="arch-card">
-                  <span class="arch-name label-large">{arch.name}</span>
-                  {arch.link ? (
-                    <a href={arch.link} class="btn btn-sm arch-btn--get" target="_blank" rel="noopener"
-                       aria-label={`${t('download.get')} NurOS ${edition.id === 'juldyz' ? 'Juldyz' : 'Josh'} — ${arch.name}`}>
-                      {t('download.get')}
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    </a>
-                  ) : (
-                    <span class="arch-btn arch-btn--soon label-small">{t('download.soon')}</span>
-                  )}
+        <div class="editions">
+          {downloadEditions.map((edition) => (
+            <section class={`edition ${edition.id}`}>
+              <div class="edition-head">
+                <div class="edition-name-row">
+                  <h2 class="edition-name title-large">{edition.id === 'juldyz' ? 'Juldyz' : 'Josh'}</h2>
+                  <span class="edition-badge label-small">
+                    {t(edition.id === 'juldyz' ? 'download.juldyz.label' : 'download.josh.label')}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </section>
-        ))}
+                <p class="edition-desc body-medium">
+                  {t(edition.id === 'juldyz' ? 'download.juldyz.desc' : 'download.josh.desc')}
+                </p>
+              </div>
 
-        <p class="dl-note body-small">{t('download.note')}</p>
+              <div class="arch-list">
+                {edition.arches.map((arch) => (
+                  <div class="arch-row">
+                    <span class="arch-name title-medium">{arch.name}</span>
+                    {arch.link ? (
+                      <a href={arch.link} class="btn arch-btn--get" target="_blank" rel="noopener"
+                         aria-label={`${t('download.get')} NurOS ${edition.id === 'juldyz' ? 'Juldyz' : 'Josh'} ${arch.name}`}>
+                        {t('download.get')}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      </a>
+                    ) : (
+                      <span class="arch-btn--soon label-medium">{t('download.soon')}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <p class="dl-note body-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          {t('download.note')}
+        </p>
 
       </div>
     </main>
@@ -63,92 +70,87 @@ const t = useTranslations(lang);
 
 <style>
   .nuros-app { min-height: 100vh; display: flex; flex-direction: column; }
-  .dl-page { flex: 1; padding: var(--spacing-xl) 0; }
+  .dl-page { flex: 1; padding: 1.5rem 0 var(--spacing-xl); }
 
-  .dl-header { text-align: center; margin-bottom: var(--spacing-lg); }
-
-  .rolling-badge {
-    display: inline-block;
-    text-transform: uppercase;
-    padding: 0.2rem 0.7rem;
-    border-radius: var(--shape-full);
-    border: 1px solid var(--md-outline);
-    color: var(--md-primary);
-    margin-bottom: 0.75rem;
-  }
-
-  .dl-title {
-    color: var(--md-on-surface);
-    margin-bottom: 0.5rem;
-  }
-
-  .dl-sub {
-    color: var(--md-on-surface-variant);
-  }
-
-  .edition {
-    margin-bottom: var(--spacing-lg);
-  }
-
-  .edition-head {
-    margin-bottom: var(--spacing-md);
-  }
-
-  .edition-name-row {
+  .dl-header {
     display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 0.4rem;
+    text-align: center;
+    padding: 2rem 0 2.5rem;
   }
 
-  .edition-name {
-    color: var(--md-on-surface);
-  }
-
-  .edition-badge {
-    text-transform: uppercase;
-    padding: 0.2rem 0.65rem;
+  .rolling-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 2rem;
+    padding: 0 1rem;
     border-radius: var(--shape-full);
-  }
-  .edition-badge.juldyz {
     background: var(--md-secondary-container);
     color: var(--md-on-secondary-container);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
-  .edition-badge.josh {
+
+  .dl-title { color: var(--md-on-surface); }
+  .dl-sub { color: var(--md-on-surface-variant); }
+  .dl-wavy { width: 100%; max-width: 26rem; }
+
+  .editions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+
+  .edition {
+    flex: 1 1 26rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 2rem;
+    border-radius: var(--shape-xl);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+  }
+  .edition.josh {
     background: var(--md-tertiary-container);
     color: var(--md-on-tertiary-container);
   }
 
-  .edition-desc {
-    color: var(--md-on-surface-variant);
-    max-width: 540px;
-  }
+  .edition-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem; }
 
-  .arch-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 0.75rem;
+  .edition-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 0.75rem;
+    border-radius: var(--shape-full);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
+  .edition.josh .edition-badge { background: var(--md-tertiary); color: var(--md-on-tertiary); }
+  .edition.josh .arch-btn--get { background: var(--md-tertiary); color: var(--md-on-tertiary); }
 
-  .arch-card {
+  .arch-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .arch-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.9rem 1rem;
-    background: var(--md-surface-container);
-    border-radius: var(--shape-lg-increased);
-    box-shadow: var(--elevation-0);
-    transition: box-shadow var(--motion-medium-1) var(--easing-standard), background-color var(--motion-medium-1) var(--easing-standard);
+    min-height: 4rem;
+    padding: 0.75rem 1rem 0.75rem 1.5rem;
+    border-radius: var(--shape-xs);
+    background: var(--md-surface-row);
+    color: var(--md-on-surface);
   }
-  .arch-card:hover { box-shadow: var(--elevation-1); background-color: var(--md-surface-container-high); }
+  .arch-row:first-child { border-radius: var(--shape-lg-increased) var(--shape-lg-increased) var(--shape-xs) var(--shape-xs); }
+  .arch-row:last-child { border-radius: var(--shape-xs) var(--shape-xs) var(--shape-lg-increased) var(--shape-lg-increased); }
 
   .arch-name {
-    color: var(--md-on-surface);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-family: 'SF Mono', 'Fira Mono', monospace;
+    font-family: ui-monospace, 'SF Mono', 'Fira Mono', monospace;
   }
 
   .arch-btn--soon {
@@ -158,22 +160,24 @@ const t = useTranslations(lang);
     height: 2rem;
     padding: 0 1rem;
     border-radius: var(--shape-full);
-    background: var(--md-surface-container-high);
-    border: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container-highest);
     color: var(--md-on-surface-variant);
-    cursor: default;
     white-space: nowrap;
   }
 
   .dl-note {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--shape-lg-increased);
+    background: var(--md-surface-container);
     color: var(--md-on-surface-variant);
-    margin-top: var(--spacing-md);
-    padding-top: var(--spacing-md);
-    border-top: var(--border);
   }
+  .dl-note svg { flex-shrink: 0; color: var(--md-primary); }
 
-  @media (max-width: 480px) {
-    .arch-grid { grid-template-columns: 1fr; }
+  @media (max-width: 768px) {
+    .edition { padding: 1.5rem; }
   }
 </style>
