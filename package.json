@@ -12,7 +12,7 @@
   "dependencies": {
     "@astrojs/markdoc": "^2.0.8",
     "@astrojs/react": "^3.6.2",
-    "@keystatic/astro": "^5.0.0",
+    "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.5.33",
     "astro": "^7.2.9",
     "react": "^18.3.1",
