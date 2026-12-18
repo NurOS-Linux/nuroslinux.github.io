@@ -1,0 +1,50 @@
+---
+import { useTranslations, getLangFromUrl, teamData, type Lang } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+const members = teamData[lang];
+const shown = members.slice(0, 4);
+const rest = members.length - shown.length;
+const teamHref = lang === 'en' ? '/team' : `/${lang}/team`;
+---
+
+<section class="bento-tile tile-team">
+  <h2 class="title-large">{t('team.title')}</h2>
+  <div class="avatars">
+    {shown.map((m) => <span class="avatar" title={m.name}>{Array.from(m.name)[0].toUpperCase()}</span>)}
+    {rest > 0 && <span class="avatar avatar-more">+{rest}</span>}
+  </div>
+  <div>
+    <a href={teamHref} class="btn btn-tonal">{t('team.cta')}</a>
+  </div>
+</section>
+
+<style>
+  .tile-team {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: var(--md-surface-container-high);
+  }
+
+  .avatars { display: flex; }
+  .avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 3px solid var(--md-surface-container-high);
+    border-radius: 50%;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .avatar + .avatar { margin-left: -0.75rem; }
+  .avatar:nth-child(2) { background: var(--md-tertiary); color: var(--md-on-tertiary); }
+  .avatar:nth-child(3) { background: var(--md-secondary); color: var(--md-on-secondary); }
+  .avatar:nth-child(4) { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .avatar-more { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 0.875rem; }
+</style>
