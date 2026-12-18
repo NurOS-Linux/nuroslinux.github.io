@@ -62,7 +62,9 @@ const t = useTranslations(lang);
     color: var(--md-on-surface);
     isolation: isolate;
     overflow: hidden;
+    transition: transform var(--motion-medium-2) var(--easing-spring);
   }
+  .link-row:active { transform: scale(0.98); }
   .link-row:first-child { border-radius: var(--shape-lg-increased) var(--shape-lg-increased) var(--shape-xs) var(--shape-xs); }
   .link-row:last-child { border-radius: var(--shape-xs) var(--shape-xs) var(--shape-lg-increased) var(--shape-lg-increased); }
   .link-row::before {
@@ -89,6 +91,11 @@ const t = useTranslations(lang);
     color: var(--md-on-primary-container);
   }
   .link-label { flex: 1; }
-  .link-arrow { flex-shrink: 0; color: var(--md-on-surface-variant); }
+  .link-arrow {
+    flex-shrink: 0;
+    color: var(--md-on-surface-variant);
+    transition: transform var(--motion-medium-2) var(--easing-spring);
+  }
+  .link-row:hover .link-arrow { transform: translateX(4px); }
   .mirror-tag { font-weight: 400; color: var(--md-on-surface-variant); }
 </style>

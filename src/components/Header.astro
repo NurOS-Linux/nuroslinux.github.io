@@ -84,6 +84,7 @@ const langs = [
 
 <style>
   .app-bar {
+    view-transition-name: app-bar;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -107,8 +108,9 @@ const langs = [
     border-radius: 4px;
     background: var(--md-secondary-container);
     color: var(--md-on-secondary-container);
-    transition: border-radius var(--motion-medium-2) var(--easing-spring), background-color var(--motion-short-4) var(--easing-standard);
+    transition: border-radius var(--motion-medium-2) var(--easing-spring), background-color var(--motion-short-4) var(--easing-standard), transform var(--motion-medium-2) var(--easing-spring);
   }
+  .lang-group a:active { transform: scale(0.94); }
   .lang-group a:first-child { border-radius: 1.25rem 4px 4px 1.25rem; }
   .lang-group a:last-child { border-radius: 4px 1.25rem 1.25rem 4px; }
   .lang-group a.active {
@@ -119,6 +121,7 @@ const langs = [
   .lang-group a:hover { opacity: 1; }
 
   nav {
+    view-transition-name: main-nav;
     height: 4rem;
     padding: 0 0.5rem;
     border-radius: 2rem;
@@ -138,8 +141,9 @@ const langs = [
     color: var(--md-on-surface-variant);
     isolation: isolate;
     overflow: hidden;
-    transition: border-radius var(--motion-medium-2) var(--easing-spring), color var(--motion-short-4) var(--easing-standard);
+    transition: border-radius var(--motion-medium-2) var(--easing-spring), color var(--motion-short-4) var(--easing-standard), transform var(--motion-medium-2) var(--easing-spring);
   }
+  .nav-item:active { transform: scale(0.94); }
   .nav-item::before {
     content: '';
     position: absolute;
@@ -152,6 +156,7 @@ const langs = [
   .nav-item:hover { opacity: 1; color: var(--md-on-surface); }
   .nav-item:hover::before { opacity: var(--state-hover); }
   .nav-item.active {
+    view-transition-name: nav-pill;
     background: var(--md-secondary-container);
     color: var(--md-on-secondary-container);
   }

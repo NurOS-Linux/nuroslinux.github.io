@@ -426,10 +426,11 @@ ul {
   border-radius: var(--shape-xl);
   padding: 2rem;
   background-color: var(--md-surface-container);
-  transition: border-radius var(--motion-medium-2) var(--easing-spring);
+  transition: border-radius var(--motion-medium-2) var(--easing-spring), transform var(--motion-medium-2) var(--easing-spring);
 }
 .bento-tile:hover {
   border-radius: var(--shape-xl-increased);
+  transform: translateY(-2px);
 }
 
 @media (max-width: 860px) {
@@ -481,4 +482,31 @@ h1, h2, h3 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-out var(--motion-short-4) var(--easing-standard-accelerate) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in var(--motion-long-1) var(--easing-emphasized-decelerate) both;
+}
+
+::view-transition-group(nav-pill) {
+  animation-duration: var(--motion-medium-4);
+  animation-timing-function: var(--easing-spring);
+}
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-0.5rem); }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(1rem); }
 }

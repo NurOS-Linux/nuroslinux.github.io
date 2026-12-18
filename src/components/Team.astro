@@ -35,9 +35,9 @@ const members = teamData[lang];
     border-radius: var(--shape-xl);
     background: var(--md-primary-container);
     color: var(--md-on-primary-container);
-    transition: border-radius var(--motion-medium-2) var(--easing-spring);
+    transition: border-radius var(--motion-medium-2) var(--easing-spring), transform var(--motion-medium-2) var(--easing-spring);
   }
-  .team-member:hover { border-radius: var(--shape-xl-increased); }
+  .team-member:hover { border-radius: var(--shape-xl-increased); transform: translateY(-2px); }
   .team-member:nth-child(3n + 2) { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
   .team-member:nth-child(3n) { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 
