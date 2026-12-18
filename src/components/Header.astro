@@ -4,183 +4,141 @@ import { useTranslations, getLangFromUrl, getAlternateUrl, type Lang } from '../
 const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
 const path = Astro.url.pathname;
+const base = lang === 'en' ? '' : `/${lang}`;
+const homeHref = base || '/';
 const isHome = path === '/' || path === '/ru' || path === '/ru/' || path === '/kz' || path === '/kz/';
 
-const navHref = (anchor: string) => {
-  const base = lang === 'ru' ? '/ru' : lang === 'kz' ? '/kz' : '';
-  return isHome ? anchor : `${base}/${anchor}`;
-};
+const items = [
+  {
+    href: homeHref,
+    label: t('nav.home'),
+    active: isHome,
+    icon: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  },
+  {
+    href: `${base}/releases`,
+    label: t('nav.download'),
+    active: path.includes('/releases'),
+    icon: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  },
+  {
+    href: `${base}/team`,
+    label: t('nav.team'),
+    active: path.endsWith('/team'),
+    icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2.2.7 3.5 2.6 3.5 5.5"/>',
+  },
+  {
+    href: `${base}/blog`,
+    label: t('nav.blog'),
+    active: path.includes('/blog'),
+    icon: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  },
+];
+
+const langs = [
+  { code: 'en' as Lang, label: 'EN', name: 'English' },
+  { code: 'ru' as Lang, label: 'RU', name: 'Русский' },
+  { code: 'kz' as Lang, label: 'KZ', name: 'Қазақша' },
+];
 ---
 
 <header id="site-header">
   <div class="container">
-    <a href={lang !== 'en' ? `/${lang}` : '/'} class="logo-link" aria-label="NurOS — Home">
-      <span class="logo-text title-large">Nur<span class="logo-os">OS</span></span>
-    </a>
+    <div class="app-bar">
+      <a href={homeHref} class="brand" aria-label="NurOS Home">
+        <span class="brand-title">Nur<span class="brand-os">OS</span></span>
+        <span class="brand-subtitle">{t('hero.subtitle')}</span>
+      </a>
+
+      <div class="lang-group label-large" role="group" aria-label="Language">
+        {langs.map((l) => (
+          <a
+            href={getAlternateUrl(path, l.code)}
+            class:list={[{ active: lang === l.code }]}
+            aria-current={lang === l.code ? 'true' : undefined}
+            aria-label={l.name}
+          >{l.label}</a>
+        ))}
+      </div>
+    </div>
 
     <nav id="main-nav" aria-label={lang === 'ru' ? 'Основная навигация' : lang === 'kz' ? 'Негізгі навигация' : 'Main navigation'}>
       <ul role="list">
-        <li><a class="nav-item label-large" href={navHref('#home')}>{t('nav.home')}</a></li>
-        <li>
-          <a
-            class="nav-item label-large"
-            href={lang !== 'en' ? `/${lang}/releases` : '/releases'}
-            class:list={[{ active: path.includes('/releases') }]}
-            aria-current={path.includes('/releases') ? 'page' : undefined}
-          >{t('nav.download')}</a>
-        </li>
-        <li>
-          <a
-            class="nav-item label-large"
-            href={lang !== 'en' ? `/${lang}/team` : '/team'}
-            class:list={[{ active: path.endsWith('/team') }]}
-            aria-current={path.endsWith('/team') ? 'page' : undefined}
-          >{t('nav.team')}</a>
-        </li>
-        <li>
-          <a
-            class="nav-item label-large"
-            href={lang !== 'en' ? `/${lang}/blog` : '/blog'}
-            class:list={[{ active: path.includes('/blog') }]}
-            aria-current={path.includes('/blog') ? 'page' : undefined}
-          >{t('nav.blog')}</a>
-        </li>
+        {items.map((item) => (
+          <li>
+            <a
+              class:list={['nav-item', 'label-large', { active: item.active }]}
+              href={item.href}
+              aria-label={item.label}
+              aria-current={item.active ? 'page' : undefined}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><Fragment set:html={item.icon} /></svg>
+              <span class="nav-label">{item.label}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
-
-    <div class="header-actions">
-      <div class="lang-toggle label-medium" role="group" aria-label="Language">
-        <a href={getAlternateUrl(path, 'en')} class:list={[{ active: lang === 'en' }]} aria-current={lang === 'en' ? 'true' : undefined} aria-label="English">EN</a>
-        <a href={getAlternateUrl(path, 'ru')} class:list={[{ active: lang === 'ru' }]} aria-current={lang === 'ru' ? 'true' : undefined} aria-label="Русский">RU</a>
-        <a href={getAlternateUrl(path, 'kz')} class:list={[{ active: lang === 'kz' }]} aria-current={lang === 'kz' ? 'true' : undefined} aria-label="Қазақша">KZ</a>
-      </div>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
-        <span></span>
-        <span></span>
-      </button>
-    </div>
   </div>
 </header>
 
-<script>
-  const initHeader = () => {
-    const toggle = document.getElementById('menu-toggle');
-    const nav    = document.getElementById('main-nav');
-    const header = document.getElementById('site-header');
-
-    if (!header) return;
-
-    toggle?.addEventListener('click', () => {
-      const open = nav?.classList.toggle('active');
-      toggle.setAttribute('aria-expanded', String(!!open));
-    });
-
-    nav?.querySelectorAll('a').forEach((l) => l.addEventListener('click', () => {
-      nav.classList.remove('active');
-      toggle?.setAttribute('aria-expanded', 'false');
-    }));
-
-    document.querySelectorAll('nav a[href*="#"]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href') || '';
-        
-        const cleanPath = window.location.pathname.replace(/\/$/, '');
-        const targetPath = href.split('#')[0].replace(/\/$/, '');
-        const isCurrentPageAnchor = href.startsWith('#') || cleanPath === targetPath;
-
-        if (isCurrentPageAnchor) {
-          const targetId = href.substring(href.indexOf('#'));
-          const target = document.querySelector(targetId);
-          
-          if (target) {
-            e.preventDefault();
-            const h = header.offsetHeight || 56;
-            window.scrollTo({ 
-              top: target.getBoundingClientRect().top + window.scrollY - h - 10, 
-              behavior: 'smooth' 
-            });
-            history.pushState(null, '', targetId);
-          }
-        }
-      });
-    });
-
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('nav a');
-
-    const onScroll = () => {
-      let currentAnchor = '';
-      const scrollPos = window.scrollY || window.pageYOffset;
-
-      sections.forEach((s) => {
-        const el = s as HTMLElement;
-        if (el && scrollPos >= el.offsetTop - 140) {
-          currentAnchor = '#' + el.id;
-        }
-      });
-
-      navLinks.forEach((l) => {
-        const href = l.getAttribute('href') || '';
-        if (href.includes('#')) {
-          if (currentAnchor && href.endsWith(currentAnchor)) {
-            l.classList.add('active');
-          } else {
-            l.classList.remove('active');
-          }
-        }
-      });
-
-      header.classList.toggle('scrolled', scrollPos > 4);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  };
-
-  initHeader();
-  document.addEventListener('astro:after-swap', initHeader);
-</script>
-
 <style>
-  header {
-    padding: 0.5rem 0;
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    background-color: var(--md-surface);
-    z-index: 9999;
-    transform: translateZ(0);
-    box-shadow: var(--elevation-0);
-    transition: background-color var(--motion-medium-2) var(--easing-standard), box-shadow var(--motion-medium-2) var(--easing-standard);
+  .app-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 2.5rem 0 1.25rem;
   }
-  header.scrolled {
-    background-color: var(--md-surface-container);
-    box-shadow: var(--elevation-2);
+
+  .brand { display: flex; flex-direction: column; color: var(--md-on-surface); }
+  .brand:hover { opacity: 1; }
+  .brand-title { font-size: 2rem; line-height: 2.5rem; font-weight: 700; letter-spacing: -0.006em; }
+  .brand-os { color: var(--md-primary); }
+  .brand-subtitle { font-size: 1rem; line-height: 1.5rem; color: var(--md-on-surface-variant); }
+
+  .lang-group { display: flex; gap: 2px; }
+  .lang-group a {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    border-radius: 4px;
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    transition: border-radius var(--motion-medium-2) var(--easing-spring), background-color var(--motion-short-4) var(--easing-standard);
   }
-  header .container { display: flex; justify-content: space-between; align-items: center; height: 3.5rem; }
+  .lang-group a:first-child { border-radius: 1.25rem 4px 4px 1.25rem; }
+  .lang-group a:last-child { border-radius: 4px 1.25rem 1.25rem 4px; }
+  .lang-group a.active {
+    border-radius: 1.25rem;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+  }
+  .lang-group a:hover { opacity: 1; }
 
-  .logo-link { text-decoration: none; opacity: 1; display: inline-flex; }
-  .logo-link:hover { opacity: 1; }
-  .logo-text { color: var(--md-on-surface); }
-  .logo-os { color: var(--md-primary); }
-
-  nav ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 0.25rem; }
+  nav {
+    height: 4rem;
+    padding: 0 0.5rem;
+    border-radius: 2rem;
+    background: var(--md-surface-container);
+  }
+  nav ul { display: flex; height: 100%; align-items: center; }
+  nav li { flex: 1; display: flex; justify-content: center; }
 
   .nav-item {
     position: relative;
     display: inline-flex;
     align-items: center;
-    height: 2.25rem;
-    padding: 0 0.9rem;
-    
-    --btn-radius-full: calc(2.25rem / 2);
-    border-radius: var(--btn-radius-full);
-    
+    gap: 0.5rem;
+    height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 1.5rem;
     color: var(--md-on-surface-variant);
     isolation: isolate;
     overflow: hidden;
-    transition: 
-      color var(--motion-short-4) var(--easing-standard), 
-      border-radius var(--motion-medium-2) var(--easing-spring);
+    transition: border-radius var(--motion-medium-2) var(--easing-spring), color var(--motion-short-4) var(--easing-standard);
   }
   .nav-item::before {
     content: '';
@@ -191,66 +149,28 @@ const navHref = (anchor: string) => {
     transition: opacity var(--motion-short-2) var(--easing-standard);
     z-index: -1;
   }
-  .nav-item:hover { color: var(--md-on-surface); opacity: 1; }
+  .nav-item:hover { opacity: 1; color: var(--md-on-surface); }
   .nav-item:hover::before { opacity: var(--state-hover); }
-  
-  .nav-item:not(hover) { border-radius: var(--btn-radius-full); }
-  
   .nav-item.active {
-    color: var(--md-on-primary-container);
-    background: var(--md-primary-container);
-    font-weight: 700;
-    opacity: 1;
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
   }
-
-  .header-actions { display: flex; align-items: center; gap: 0.75rem; }
-
-  .lang-toggle {
-    display: flex;
-    padding: 0.2rem;
-    gap: 0.1rem;
-    background: var(--md-surface-container-high);
-    border-radius: var(--shape-full);
-  }
-  .lang-toggle a {
-    position: relative;
-    padding: 0.3rem 0.65rem;
-    border-radius: var(--shape-full);
-    color: var(--md-on-surface-variant);
-    isolation: isolate;
-    overflow: hidden;
-    transition: color var(--motion-short-4) var(--easing-standard), background-color var(--motion-short-4) var(--easing-standard);
-  }
-  .lang-toggle a:hover:not(.active) {
-    color: var(--md-on-surface);
-    background: var(--md-surface-container-highest);
-    opacity: 1;
-  }
-  .lang-toggle a.active {
-    background: var(--md-primary-container);
-    color: var(--md-on-primary-container);
-    opacity: 1;
-  }
-
-  .menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; background: none; border: none; padding: 8px; border-radius: var(--shape-full); transition: background-color var(--motion-short-4) var(--easing-standard); }
-  .menu-toggle:hover { background: var(--md-surface-container-high); }
-  .menu-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background-color: var(--md-on-surface); }
 
   @media (max-width: 768px) {
-    .menu-toggle { display: flex; }
+    .app-bar { padding: 1.5rem 0 1rem; }
+    .brand-subtitle { font-size: 0.875rem; line-height: 1.25rem; }
+    .lang-group a { padding: 0 0.875rem; }
+
     nav {
-      position: absolute; top: 100%; left: var(--spacing-sm); right: var(--spacing-sm); margin-top: 0.5rem;
-      background-color: var(--md-surface-container-high);
-      display: none; padding: var(--spacing-sm); border-radius: var(--shape-lg-increased); box-shadow: var(--elevation-3);
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1000;
+      box-shadow: var(--elevation-2);
     }
-    nav.active { display: block; }
-    nav ul { flex-direction: column; gap: 0.25rem; }
-    .nav-item { 
-      display: flex; 
-      height: 2.75rem; 
-      padding: 0 1rem; 
-      --btn-radius-full: calc(2.75rem / 2);
-      border-radius: var(--btn-radius-full);
-    }
+    .nav-item:not(.active) { width: 3rem; padding: 0; justify-content: center; }
+    .nav-item:not(.active) .nav-label { display: none; }
+    nav li { flex: 1; }
   }
 </style>

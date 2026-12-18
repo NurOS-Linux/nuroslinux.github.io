@@ -21,10 +21,11 @@ const lang = getLangFromUrl(Astro.url);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0f1215" />
+    <meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <title>{title}</title>
   </head>
@@ -52,32 +53,29 @@ const lang = getLangFromUrl(Astro.url);
             getComputedStyle(banner).display !== 'none';
         }
 
-        function adjustHeader() {
-          var header = document.querySelector('header');
-          if (!header) return;
+        function adjustBody() {
           var banner = document.querySelector('.kao-banner');
           var bannerH = bannerVisible(banner) ? banner.offsetHeight : 0;
-          header.style.top = bannerH + 'px';
-          document.body.style.paddingTop = (bannerH + header.offsetHeight) + 'px';
+          document.body.style.paddingTop = bannerH + 'px';
 
           if (banner && observed !== banner) {
             observed = banner;
-            new MutationObserver(adjustHeader).observe(banner, {
+            new MutationObserver(adjustBody).observe(banner, {
               attributes: true,
               attributeFilter: ['style', 'class'],
             });
-            if (window.ResizeObserver) new ResizeObserver(adjustHeader).observe(banner);
+            if (window.ResizeObserver) new ResizeObserver(adjustBody).observe(banner);
           }
         }
 
         var tries = 0;
         var poll = setInterval(function () {
-          adjustHeader();
+          adjustBody();
           if (document.querySelector('.kao-banner') || ++tries > 40) clearInterval(poll);
         }, 100);
 
-        window.addEventListener('load', adjustHeader);
-        window.addEventListener('resize', adjustHeader);
+        window.addEventListener('load', adjustBody);
+        window.addEventListener('resize', adjustBody);
       })();
     </script>
   </body>
