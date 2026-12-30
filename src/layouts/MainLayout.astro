@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { getLangFromUrl } from '../i18n/ui';
+import NewYearBanner from '../components/NewYearBanner.astro';
 
 interface Props {
   title?: string;
@@ -31,6 +32,7 @@ const lang = getLangFromUrl(Astro.url);
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+    <NewYearBanner />
     <slot />
     <script is:inline src="https://keepandroidopen.org/banner.js?size=minimal&animation=off"></script>
     <style is:global>

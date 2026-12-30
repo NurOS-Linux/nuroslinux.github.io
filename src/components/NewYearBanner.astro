@@ -1,0 +1,51 @@
+---
+import { useTranslations, getLangFromUrl, type Lang } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+---
+
+<div id="newyear-banner" class="newyear-banner" role="status" hidden>
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+  <p class="title-medium">{t('banner.newyear')}</p>
+</div>
+
+<script is:inline>
+  (function () {
+    var now = new Date();
+    var month = now.getMonth();
+    var day = now.getDate();
+    if ((month === 11 && day === 31) || (month === 0 && day <= 2)) {
+      document.getElementById('newyear-banner').hidden = false;
+    }
+  })();
+</script>
+
+<style>
+  .newyear-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 1100px;
+    margin: 1rem auto 0;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--shape-xl);
+    background: var(--md-tertiary-container);
+    color: var(--md-on-tertiary-container);
+    text-align: center;
+  }
+
+  .newyear-banner[hidden] {
+    display: none;
+  }
+
+  .newyear-banner p {
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .newyear-banner {
+      margin: 1rem 1rem 0;
+    }
+  }
+</style>
