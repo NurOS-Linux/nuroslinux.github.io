@@ -11,7 +11,6 @@ const members = teamData[lang];
     <div class="team-grid">
       {members.map((m) => (
         <article class="team-member">
-          <span class="avatar" aria-hidden="true">{Array.from(m.name)[0].toUpperCase()}</span>
           <div>
             <h2 class="title-large">{m.name}</h2>
             <p class="role body-medium">{m.role}</p>
@@ -40,21 +39,6 @@ const members = teamData[lang];
   .team-member:hover { border-radius: var(--shape-xl-increased); transform: translateY(-2px); }
   .team-member:nth-child(3n + 2) { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
   .team-member:nth-child(3n) { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
-
-  .avatar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 50%;
-    background: var(--md-primary);
-    color: var(--md-on-primary);
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
-  .team-member:nth-child(3n + 2) .avatar { background: var(--md-secondary); color: var(--md-on-secondary); }
-  .team-member:nth-child(3n) .avatar { background: var(--md-tertiary); color: var(--md-on-tertiary); }
 
   .role { margin-top: 0.25rem; }
   .skills {
