@@ -35,39 +35,27 @@ export const teamData: Record<Lang, { name: string; role: string; skills: string
     { name: 'AnmiTaliDev', role: 'Founder, Coordinator', skills: 'Aluminum cucumbers' },
     { name: 'Ruzen', role: 'Developer, Installer & Tulpar Maintainer', skills: 'C#, C++, Haskell, Python' },
     { name: 'Meigoc', role: 'Developer, Tulpar-server Maintainer', skills: 'Java, Python, C++' },
-    { name: 'chelik002', role: 'Developer, Designer', skills: 'Python' },
-    { name: 'm1lkydev', role: 'Developer, Wallpaper Designer', skills: 'Python, Go, Lua' },
-    { name: 'Space', role: 'Developer, Aether Apps Developer', skills: 'Python, C#' },
-    { name: 'Rav1non', role: 'Developer, Package Builder', skills: 'Python, Java' },
-    { name: 'got/gotrt', role: 'Developer', skills: 'Go, OCaml, C' },
     { name: '60nn13', role: 'Designer, Developer', skills: 'TS, C#, Lua, Python, Nim' },
-    { name: 'XCubicArnament', role: 'Developer', skills: 'C, C++, Python, JS' }
+    { name: 'XCubicArnament', role: 'Developer', skills: 'C, C++, Python, JS' },
+    { name: 'Geniy', role: 'Developer', skills: '' }
   ],
   ru: [
     { name: 'CosmoBlade', role: 'Тимлид, Разработчик, Дизайнер', skills: 'C++, Python, Go, JS, C' },
     { name: 'AnmiTaliDev', role: 'Основатель, координатор', skills: 'Алюминиевые огурцы' },
     { name: 'Ruzen', role: 'Разработчик, Maintainer установщика и Tulpar', skills: 'C#, C++, Haskell, Python' },
     { name: 'Meigoc', role: 'Разработчик, Maintainer проекта Tulpar-server', skills: 'Java, Python, C++' },
-    { name: 'chelik002', role: 'Разработчик, Дизайнер', skills: 'Python' },
-    { name: 'm1lkydev', role: 'Разработчик, Дизайнер обоев', skills: 'Python, Go, Lua' },
-    { name: 'Space', role: 'Разработчик, Разработчик Aether Apps', skills: 'Python, C#' },
-    { name: 'Rav1non', role: 'Разработчик, Сборка пакетов', skills: 'Python, Java' },
-    { name: 'got/gotrt', role: 'Разработчик', skills: 'Go, OCaml, C' },
     { name: '60nn13', role: 'Дизайнер, Разработчик', skills: 'TS, C#, Lua, Python, Nim' },
-    { name: 'XCubicArnament', role: 'Разработчик', skills: 'C, C++, Python, JS' }
+    { name: 'XCubicArnament', role: 'Разработчик', skills: 'C, C++, Python, JS' },
+    { name: 'Geniy', role: 'Разработчик', skills: '' }
   ],
   kz: [
     { name: 'CosmoBlade', role: 'Тимлид, Әзірлеуші, Дизайнер', skills: 'C++, Python, Go, JS, C' },
     { name: 'AnmiTaliDev', role: 'Негізтаушы, Координатор', skills: 'Алюминий қияр' },
     { name: 'Ruzen', role: 'Әзірлеуші, Орнатушы және Tulpar Maintainer', skills: 'C#, C++, Haskell, Python' },
     { name: 'Meigoc', role: 'Әзірлеуші, Tulpar-server Maintainer', skills: 'Java, Python, C++' },
-    { name: 'chelik002', role: 'Әзірлеуші, Дизайнер', skills: 'Python' },
-    { name: 'm1lkydev', role: 'Әзірлеуші, Тұсқағаз дизайнері', skills: 'Python, Go, Lua' },
-    { name: 'Space', role: 'Әзірлеуші, Aether Apps Әзірлеушісі', skills: 'Python, C#' },
-    { name: 'Rav1non', role: 'Әзірлеуші, Пакет жинаушы', skills: 'Python, Java' },
-    { name: 'got/gotrt', role: 'Әзірлеуші', skills: 'Go, OCaml, C' },
     { name: '60nn13', role: 'Дизайнер, Әзірлеуші', skills: 'TS, C#, Lua, Python, Nim' },
-    { name: 'XCubicArnament', role: 'Әзірлеуші', skills: 'C, C++, Python, JS' }
+    { name: 'XCubicArnament', role: 'Әзірлеуші', skills: 'C, C++, Python, JS' },
+    { name: 'Geniy', role: 'Әзірлеуші', skills: '' }
   ],
 };
 

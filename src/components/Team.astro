@@ -2,49 +2,55 @@
 import { useTranslations, getLangFromUrl, teamData, type Lang } from '../i18n/ui';
 const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
-const members = teamData[lang];
+const names = teamData[lang].map((m) => m.name).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 ---
 
 <section id="team" class="team">
   <div class="container">
     <h1 class="section-title">{t('team.title')}</h1>
-    <div class="team-grid">
-      {members.map((m) => (
-        <article class="team-member">
-          <div>
-            <h2 class="title-large">{m.name}</h2>
-            <p class="role body-medium">{m.role}</p>
-          </div>
-          {m.skills && <p class="skills label-medium">{m.skills}</p>}
-        </article>
+    <ul class="team-grid">
+      {names.map((name, i) => (
+        <li class="team-card">
+          <span class="team-name">{name}</span>
+          <span class="team-index">{String(i + 1).padStart(2, '0')}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
   .team { padding: 1.5rem 0 var(--spacing-lg); }
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
 
-  .team-member {
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .team-card {
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    min-height: 7rem;
+    padding: 1.25rem 1.5rem;
     border-radius: var(--shape-xl);
     background: var(--md-primary-container);
     color: var(--md-on-primary-container);
     transition: border-radius var(--motion-medium-2) var(--easing-spring), transform var(--motion-medium-2) var(--easing-spring);
   }
-  .team-member:hover { border-radius: var(--shape-xl-increased); transform: translateY(-2px); }
-  .team-member:nth-child(3n + 2) { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-  .team-member:nth-child(3n) { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+  .team-card:hover { border-radius: var(--shape-xl-increased); transform: translateY(-2px); }
+  .team-card:nth-child(3n + 2) { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  .team-card:nth-child(3n) { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 
-  .role { margin-top: 0.25rem; }
-  .skills {
-    align-self: flex-start;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--shape-full);
-    background: var(--md-surface-chip);
+  .team-name { font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; overflow-wrap: anywhere; }
+  .team-index { font-size: 0.875rem; opacity: 0.7; }
+
+  @media (max-width: 600px) {
+    .team-grid { grid-template-columns: 1fr; }
   }
 </style>
